@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications | Placement Portal</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a class="brand" href="index.html">🎓 Placement Portal</a>
+
+        <a href="student-dashboard.html">▦ Dashboard</a>
+
+        <a href="jobs.html">⌕ Job Opportunities</a>
+
+        <a class="active" href="applications.html">▤ My Applications</a>
+
+        <a href="resume.html">▧ Resume</a>
+
+        <a href="tests.html">◷ Online Tests</a>
+
+        <a href="login.html">↪ Logout</a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <header class="topbar">
+            <span>My Applications</span>
+            <span id="userName">Student</span>
+        </header>
+
+        <h1>My Job Applications</h1>
+
+        <p>Track all your job applications in one place.</p>
+
+
+        <!-- Application Statistics -->
+        <div class="cards stats-cards">
+
+            <article>
+                <small>Total Applications</small>
+                <h2 id="totalApplications">0</h2>
+            </article>
+
+            <article>
+                <small>Applied</small>
+                <h2 id="appliedApplications">0</h2>
+            </article>
+
+            <article>
+                <small>Shortlisted</small>
+                <h2>0</h2>
+            </article>
+
+            <article>
+                <small>Rejected</small>
+                <h2>0</h2>
+            </article>
+
+        </div>
+
+
+        <!-- Applications List -->
+        <section class="panel">
+
+            <h2>Application History</h2>
+
+            <div id="applications">
+                Loading applications...
+            </div>
+
+        </section>
+
+
+        <!-- Information -->
+        <section class="panel">
+
+            <h2>Application Tips</h2>
+
+            <ul>
+                <li>Check your application status regularly.</li>
+                <li>Prepare for technical interviews.</li>
+                <li>Keep your resume updated.</li>
+                <li>Check your registered email regularly.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

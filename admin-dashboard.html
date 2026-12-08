@@ -1,0 +1,87 @@
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="app">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+
+        <a class="brand">🎓 Placement Portal</a>
+
+        <a class="active">▦ Dashboard</a>
+
+        <a href="student-dashboard.html">Manage Students</a>
+
+        <a href="company-dashboard.html">Manage Companies</a>
+
+        <a href="jobs.html">Job Postings</a>
+
+        <a href="login.html">Logout</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <header class="topbar">
+            Administration
+        </header>
+
+        <h1>Placement Portal — Admin</h1>
+
+        <!-- Statistics Cards -->
+        <div class="cards stats-cards">
+
+            <article>
+                <small>Students</small>
+                <h2>250</h2>
+            </article>
+
+            <article>
+                <small>Companies</small>
+                <h2>35</h2>
+            </article>
+
+            <article>
+                <small>Job Postings</small>
+                <h2>120</h2>
+            </article>
+
+            <article>
+                <small>Applications</small>
+                <h2>480</h2>
+            </article>
+
+        </div>
+
+        <!-- Placement Overview -->
+        <section class="panel">
+
+            <h2>Placement overview</h2>
+
+            <p>
+                Dashboard figures are illustrative until connected to PostgreSQL APIs.
+            </p>
+
+            <button class="btn primary" id="export">
+                Export demo CSV
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

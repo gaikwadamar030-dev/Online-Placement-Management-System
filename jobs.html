@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Opportunities | Placement Portal</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a class="brand" href="index.html">
+            🎓 Placement Portal
+        </a>
+
+        <a href="student-dashboard.html">
+            ▦ Dashboard
+        </a>
+
+        <a class="active" href="jobs.html">
+            ⌕ Job Opportunities
+        </a>
+
+        <a href="applications.html">
+            ▤ My Applications
+        </a>
+
+        <a href="resume.html">
+            ▧ Resume
+        </a>
+
+        <a href="tests.html">
+            ◷ Online Tests
+        </a>
+
+        <a href="login.html">
+            ↪ Logout
+        </a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Header -->
+        <header class="topbar">
+            <span>Job Opportunities</span>
+            <span id="userName">Student</span>
+        </header>
+
+
+        <!-- Page Heading -->
+        <section>
+            <h1>Explore Job Opportunities</h1>
+
+            <p>
+                Find your dream job and start your career journey.
+            </p>
+        </section>
+
+
+        <!-- Job Statistics -->
+        <div class="cards stats-cards">
+
+            <article>
+                <small>Available Jobs</small>
+                <h2>30</h2>
+            </article>
+
+            <article>
+                <small>Locations</small>
+                <h2>30</h2>
+            </article>
+
+            <article>
+                <small>Job Categories</small>
+                <h2>30</h2>
+            </article>
+
+        </div>
+
+
+        <!-- Search and Filter -->
+        <section class="panel">
+
+            <h2>Search Jobs</h2>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search by job title, company or skills..."
+                >
+
+                <select id="location">
+
+                    <option value="">All Locations</option>
+
+                    <option value="Pune">Pune</option>
+
+                    <option value="Bengaluru">Bengaluru</option>
+
+                    <option value="Hyderabad">Hyderabad</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- Job Listings -->
+        <section class="panel">
+
+            <h2>Latest Job Openings</h2>
+
+            <div id="jobsList">
+
+                <!-- Jobs will load through JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- Information -->
+        <section class="panel">
+
+            <h2>Job Application Tips</h2>
+
+            <ul>
+                <li>Keep your resume updated.</li>
+                <li>Check eligibility before applying.</li>
+                <li>Prepare for technical interviews.</li>
+                <li>Apply for jobs matching your skills.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

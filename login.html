@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Portal - Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body.auth {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      background: #f1f5f9;
+      font-family: Arial, sans-serif;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .auth-brand {
+      display: block;
+      text-align: center;
+      font-size: 25px;
+      font-weight: bold;
+      color: #1d4ed8;
+      text-decoration: none;
+      margin-bottom: 22px;
+    }
+
+    .auth-card {
+      background: white;
+      padding: 32px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+
+    .auth-card h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      color: #172554;
+    }
+
+    .auth-card .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 11px 5px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .tabs button.active {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .auth-card label {
+      display: block;
+      margin: 13px 0 7px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .auth-card input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    .auth-card input:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: #2563eb;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 20px;
+      background: #2563eb;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .auth-btn:hover { background: #1d4ed8; }
+
+    .switch-text {
+      text-align: center;
+      margin-top: 22px;
+      color: #64748b;
+    }
+
+    .switch-text button {
+      border: none;
+      background: none;
+      color: #2563eb;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      .auth-card { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body class="auth">
+
+<div class="auth-container">
+
+  <a href="index.html" class="auth-brand">🎓 Placement Portal</a>
+
+  <div class="auth-card">
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection">
+      <h1>Welcome Back!</h1>
+      <p class="subtitle">Login to your placement account</p>
+
+      <div class="tabs">
+        <button type="button" class="active" data-role="STUDENT">Student</button>
+        <button type="button" data-role="COMPANY">Company</button>
+        <button type="button" data-role="ADMIN">Admin</button>
+      </div>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" required placeholder="Enter email">
+
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required placeholder="Enter password">
+
+        <button type="submit" class="auth-btn">Login</button>
+      </form>
+
+      <p class="switch-text">
+        Don't have an account?
+        <button type="button" id="showRegister">Create Account</button>
+      </p>
+    </section>
+
+    <!-- REGISTER SECTION -->
+    <section id="registerSection" class="hidden">
+      <h1>Create Account</h1>
+      <p class="subtitle">Register as a new student</p>
+
+      <form id="registerForm">
+        <label for="regName">Full Name</label>
+        <input type="text" id="regName" required placeholder="Enter full name">
+
+        <label for="regEmail">Email Address</label>
+        <input type="email" id="regEmail" required placeholder="Enter email">
+
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" minlength="6" required placeholder="Minimum 6 characters">
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" minlength="6" required placeholder="Confirm password">
+
+        <button type="submit" class="auth-btn">Create Account</button>
+      </form>
+
+      <p class="switch-text">
+        Already have an account?
+        <button type="button" id="showLogin">Back to Login</button>
+      </p>
+    </section>
+
+    <p id="message" class="message" aria-live="polite"></p>
+
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
