@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Readiness | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/readiness.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn" aria-label="Toggle menu">☰</button>
+            <span>Career Analytics</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content readiness">
+            <h1>Placement readiness</h1>
+            <p class="intro">Understand your preparation, compare your skills with an available job and plan what to learn next.</p>
+
+            <section class="panel target">
+                <div>
+                    <h2>Choose a target job</h2>
+                    <p>Choose from the open jobs in your placement portal.</p>
+                </div>
+                <div class="target-control">
+                    <label for="targetJob">Job opportunity</label>
+                    <select id="targetJob" disabled><option>Loading jobs...</option></select>
+                    <p id="eligibility"></p>
+                </div>
+            </section>
+
+            <div id="analysis" hidden>
+                <div class="readiness-grid">
+                    <section class="panel score-panel">
+                        <h2>Readiness score</h2>
+                        <div class="score-main">
+                            <div id="scoreGauge" class="score-gauge">
+                                <div class="score-center">
+                                    <strong id="scoreValue">—</strong>
+                                    <small>out of 100</small>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 id="scoreStatus"></h3>
+                                <p id="scoreExplanation"></p>
+                            </div>
+                        </div>
+                        <p class="small-note">This educational score uses fixed weights. It is not a hiring prediction or an employer assessment.</p>
+                    </section>
+                    <section class="panel breakdown">
+                        <h2>Score breakdown</h2>
+                        <div id="breakdown"></div>
+                    </section>
+                </div>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Skill gap analysis</h2>
+                            <p>Compares listed job skills with the skills you entered in your profile.</p>
+                        </div>
+                        <strong class="match-rate" id="matchRate"></strong>
+                    </div>
+                    <div class="skill-columns">
+                        <div class="skill-section matched">
+                            <h3>Matching skills</h3>
+                            <ul id="matchedSkills" class="skill-list"></ul>
+                        </div>
+                        <div class="skill-section missing">
+                            <h3>Skills not listed in your profile</h3>
+                            <ul id="missingSkills" class="skill-list"></ul>
+                        </div>
+                    </div>
+                    <p class="small-note">Skills are matched by normalized names, not verified proficiency. <a href="profile.html">Update your skills</a> if your profile is incomplete.</p>
+                </section>
+
+                <section class="panel">
+                    <h2>Your next steps</h2>
+                    <div id="nextSteps" class="next-steps"></div>
+                </section>
+
+                <section class="panel ai-plan">
+                    <div class="section-heading">
+                        <div>
+                            <h2>AI learning roadmap</h2>
+                            <p>Ask Gemini for a 14-day learning and practice plan based on your selected job and listed skill gaps.</p>
+                        </div>
+                        <span class="ai-label">✦ Gemini AI</span>
+                    </div>
+                    <p class="small-note">On request, only the target job title and matched/missing skill names are sent to Gemini. The response is stored by the existing AI history service. No contact details or resume text are sent by this feature.</p>
+                    <button id="generatePlan" class="btn" disabled>Generate 14-day plan</button>
+                    <p id="aiStatus" role="status" aria-live="polite"></p>
+                    <pre id="aiPlan" hidden></pre>
+                </section>
+
+                <details class="panel">
+                    <summary>How your score is calculated</summary>
+                    <p>Profile completeness (20), uploaded resume (20), completed assessments (30), and matching required skills (30).</p>
+                    <p>Each profile field (college, branch, skills and CGPA above zero) contributes 5 points. The latest completed attempt for each available assessment contributes its score proportionally; assessments not taken count as zero. Required skills are weighted equally. CGPA eligibility is shown separately.</p>
+                </details>
+            </div>
+            <p id="message" role="status" aria-live="polite">Loading your placement information...</p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/readiness-model.js"></script>
+    <script src="js/readiness.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Career Copilot | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/career-tools.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn" aria-label="Toggle menu">☰</button>
+            <span>Career Copilot</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content career-suite">
+            <div id="featureContent" hidden>
+                <div class="suite-intro"><h1>Career Copilot</h1><p>Your personal placement preparation workspace. Choose a target job to plan your next steps.</p></div>
+                <nav class="suite-tabs" aria-label="Career tools">
+                    <a href="#copilot">Overview</a>
+                    <a href="#matching">Job Matching</a>
+                    <a href="#roadmap">Learning Roadmap</a>
+                    <a href="#ats">Resume Checker</a>
+                    <a href="#practice">Coding Practice</a>
+                </nav>
+                <section class="panel target-panel">
+                    <label for="targetJob">Target job from current openings</label>
+                    <select id="targetJob"></select>
+                    <p id="targetInfo" class="hint"></p>
+                </section>
+
+                <section id="copilot" class="tool-section" hidden>
+                    <h2>Placement overview</h2>
+                    <div id="copilotStats" class="cards"></div>
+                    <div class="two-columns">
+                        <section class="panel"><h2>Skill fit for your target</h2><div id="skillFit"></div><a class="btn outline" href="readiness.html">Detailed readiness</a></section>
+                        <section class="panel"><h2>Your next steps</h2><div id="nextSteps"></div></section>
+                    </div>
+                    <section class="panel">
+                        <h2>Personalized AI advice</h2>
+                        <p class="hint">Sends target job title, required skills, listed skill gaps and readiness points (not name or contact information) to Gemini. Remove sensitive text from skill fields before sending. AI history may store results.</p>
+                        <label class="check"><input type="checkbox" id="copilotConsent"> I agree to send these career preparation details.</label>
+                        <button id="copilotAI" class="btn" disabled>Suggest my next actions</button>
+                        <p id="copilotStatus" role="status"></p>
+                        <pre id="copilotResult" hidden></pre>
+                    </section>
+                </section>
+
+                <section id="matching" class="tool-section" hidden>
+                    <h2>Job matching &amp; eligibility</h2>
+                    <p class="hint">Skills are compared with the listed job requirements. The actual application rules check an open job, minimum CGPA, uploaded resume and no duplicate application. Skills are advisory only. Branch and backlog requirements are not stored by this version.</p>
+                    <div class="filters">
+                        <input id="matchSearch" type="search" placeholder="Search job or company" aria-label="Search jobs">
+                        <select id="matchFilter" aria-label="Filter jobs"><option value="all">All open jobs</option><option value="ready">Ready to apply</option><option value="applied">Already applied</option></select>
+                    </div>
+                    <div id="matchingJobs"></div>
+                </section>
+
+                <section id="roadmap" class="tool-section" hidden>
+                    <h2>30-day learning roadmap</h2>
+                    <p class="hint">A rule-based plan for your selected job focuses on up to five skills, with missing skills first. Progress is saved only in this browser tab for this account and plan.</p>
+                    <section class="panel">
+                        <div class="spread"><h2 id="roadmapTitle">Your plan</h2><span id="roadmapCount"></span></div>
+                        <progress id="roadmapProgress" max="30" value="0"></progress>
+                        <div id="roadmapDays"></div>
+                        <button class="btn outline" id="downloadPlan">Download study plan</button>
+                        <button class="btn outline" id="resetPlan">Reset progress</button>
+                    </section>
+                    <section class="panel">
+                        <h2>Gemini learning advice</h2><p class="hint">Send job title, required skills and listed skill gaps to Gemini for a study plan. No contact fields are sent. AI history may store results.</p>
+                        <label class="check"><input type="checkbox" id="roadmapConsent"> I agree to send these details.</label>
+                        <button class="btn" id="roadmapAI" disabled>Generate AI learning plan</button>
+                        <p id="roadmapStatus" role="status"></p><pre id="roadmapResult" hidden></pre>
+                    </section>
+                </section>
+
+                <section id="ats" class="tool-section" hidden>
+                    <h2>Resume keyword checker</h2>
+                    <p class="hint">Compare your copied resume text with the required skills for your target job. This is a keyword coverage estimate, not a real employer ATS score or hiring prediction.</p>
+                    <div class="two-columns">
+                        <section class="panel">
+                            <label for="resumeText">Paste resume text</label>
+                            <textarea id="resumeText" rows="12" maxlength="20000" placeholder="Paste the text from your resume here..."></textarea>
+                            <p class="hint">This text check runs locally in your browser. It is not sent to Gemini or saved.</p>
+                            <button class="btn" id="checkKeywords">Check keyword coverage</button>
+                            <button class="btn outline" id="clearKeywords">Clear</button>
+                        </section>
+                        <section class="panel" id="keywordResult"><h2>Coverage result</h2><p>Paste your resume and run the check.</p></section>
+                    </div>
+                    <a class="btn outline" href="resume-builder.html">Open AI Resume Builder</a>
+                    <a class="btn outline" href="ai.html">Full uploaded resume AI analysis</a>
+                </section>
+
+                <section id="practice" class="tool-section" hidden>
+                    <h2>Coding practice</h2>
+                    <p class="hint">Predict the output of Java, SQL and JavaScript examples. Your answer is checked locally and practice progress lasts until you leave or refresh. Code is not executed on the server. Try the examples in VS Code or pgAdmin to practise.</p>
+                    <section class="panel">
+                        <label for="practiceTopic">Language</label>
+                        <select id="practiceTopic"><option>Java</option><option>SQL</option><option>JavaScript</option></select>
+                        <div class="spread"><h2 id="exerciseTitle"></h2><span id="practiceCount"></span></div>
+                        <pre id="exerciseCode"></pre>
+                        <form id="practiceForm"><label for="practiceAnswer" id="exerciseQuestion">Output</label><input id="practiceAnswer" maxlength="100" required autocomplete="off"><button class="btn">Check answer</button></form>
+                        <p id="practiceFeedback" role="status"></p>
+                        <button class="btn outline" id="revealAnswer">Show explanation</button>
+                        <button class="btn outline" id="previousExercise">Previous</button>
+                        <button class="btn" id="nextExercise">Next</button>
+                    </section>
+                </section>
+            </div>
+            <p id="message" role="status" aria-live="polite">Loading your account...</p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/readiness-model.js"></script>
+    <script src="js/career-tools-model.js"></script>
+    <script src="js/career-tools.js"></script>
+</body>
+</html>

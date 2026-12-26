@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: placement_db
+      POSTGRES_USER: placement
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U placement -d placement_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  mongo:
+    image: mongo:8
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: placement
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Set MONGO_PASSWORD}
+    volumes: [mongo_data:/data/db]
+  app:
+    build: .
+    ports: ["8080:8080"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_started
+    environment:
+      JDBC_URL: jdbc:postgresql://postgres:5432/placement_db
+      DB_USER: placement
+      DB_PASSWORD: ${DB_PASSWORD}
+      MONGODB_URI: mongodb://placement:${MONGO_PASSWORD}@mongo:27017/placement_ai_db?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@placement.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-none}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      UPLOAD_DIR: /app/uploads
+    volumes: [resume_data:/app/uploads]
+volumes:
+  pg_data:
+  mongo_data:
+  resume_data:

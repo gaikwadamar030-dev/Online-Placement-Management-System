@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mock Interview | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/mock-interview.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn" aria-label="Toggle menu">☰</button>
+            <span>Interview Preparation</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content interview">
+            <h1>AI Mock Interview</h1>
+            <p>Practice interview questions, answer one at a time, and get AI feedback on your performance.</p>
+
+            <!-- Select a topic and question source. -->
+            <section class="panel" id="setup" hidden>
+                <h2>Configure your interview</h2>
+                <div class="settings-grid">
+                    <div>
+                        <label for="topic">Interview type</label>
+                        <select id="topic">
+                            <option value="java">Core Java</option>
+                            <option value="spring">Spring Boot</option>
+                            <option value="sql">SQL &amp; Databases</option>
+                            <option value="hr">HR Interview</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="difficulty">Difficulty</label>
+                        <select id="difficulty">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="source">Question source</label>
+                        <select id="source">
+                            <option value="sample">Practice questions</option>
+                            <option value="ai">Generate with Gemini</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="note-small">5 questions per session. No time limit. Gemini evaluates your submitted answers; practice questions can be started without an AI request.</p>
+                <button id="start" class="btn">Start interview</button>
+                <p id="setupStatus" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- Answer questions one at a time. -->
+            <section id="session" class="panel" hidden>
+                <div class="interview-top">
+                    <div>
+                        <h2 id="sessionTopic"></h2>
+                        <p id="progressLabel"></p>
+                    </div>
+                    <div class="session-detail">
+                        <small>Answered</small>
+                        <strong id="answeredCount">0 / 5</strong>
+                    </div>
+                </div>
+                <progress id="answerProgress" max="5" value="0" aria-label="Answered questions"></progress>
+                <div class="question-card">
+                    <span id="questionNumber"></span>
+                    <h2 id="questionText"></h2>
+                </div>
+                <label for="answer">Your answer</label>
+                <textarea id="answer" rows="7" maxlength="1500" placeholder="Explain your answer in your own words..."></textarea>
+                <p class="note-small" id="characterCount">0 / 1500 characters</p>
+                <nav id="questionNav" class="question-nav" aria-label="Interview questions"></nav>
+                <div class="interview-actions">
+                    <button id="previous" class="btn outline">Previous</button>
+                    <button id="next" class="btn">Next question</button>
+                    <button id="submitInterview" class="btn" hidden>Submit for AI evaluation</button>
+                    <button id="cancel" class="btn outline">Cancel session</button>
+                </div>
+                <p class="note-small">Submitting sends your questions and written answers to Gemini. Do not include private personal information. AI feedback is educational, not a recruitment decision. Browser refresh discards unfinished answers.</p>
+                <p id="evaluationStatus" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- AI-generated feedback and a downloadable text report. -->
+            <section class="panel" id="report" hidden>
+                <div class="interview-top">
+                    <div>
+                        <h2>Interview feedback</h2>
+                        <p id="reportTopic"></p>
+                    </div>
+                    <span class="report-badge">AI assessment · practice only</span>
+                </div>
+                <div class="report-summary">
+                    <div class="score-block">
+                        <small>AI practice score</small>
+                        <strong id="totalScore"></strong>
+                        <span id="scorePercent"></span>
+                    </div>
+                    <div>
+                        <h3>Overall feedback</h3>
+                        <p id="overallFeedback"></p>
+                    </div>
+                </div>
+                <h2>Question-by-question review</h2>
+                <div id="questionReviews"></div>
+                <h2>Recommended improvements</h2>
+                <ul id="improvements"></ul>
+                <div class="interview-actions">
+                    <button class="btn" id="downloadReport">Download report (.txt)</button>
+                    <button class="btn outline" id="newInterview">Start another interview</button>
+                </div>
+                <p class="note-small">Scores are AI estimates, not official grades. Review the suggestions before relying on them. The existing AI history service stores generated results.</p>
+            </section>
+            <p id="message" role="status" aria-live="polite">Loading your student account...</p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/mock-interview-model.js"></script>
+    <script src="js/mock-interview.js"></script>
+</body>
+</html>

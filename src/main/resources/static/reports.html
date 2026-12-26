@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement reports | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn">☰</button>
+            <span>Placement reports</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content">
+            <h1>Placement reports</h1>
+            <section id="reportStats" class="cards"></section>
+            <section class="panel"><button class="btn" id="export">Export CSV</button><div id="reportRows"></div></section>
+        <p id="message" role="status" aria-live="polite"></p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

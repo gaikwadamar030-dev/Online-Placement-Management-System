@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI career assistant | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn">☰</button>
+            <span>AI career assistant</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content">
+            <h1>AI career assistant</h1>
+            <section class="panel">
+                <p>Gemini requires an API key. AI advice is advisory and can be inaccurate.</p>
+                <form id="aiForm">
+                    <label>Choose feature</label>
+                    <select name="type">
+                        <option value="chat">Career advice</option>
+                        <option value="resume">Resume analysis</option>
+                        <option value="match">Job matching</option>
+                        <option value="interview">Interview questions</option>
+                    </select>
+                    <label>Question or job requirements</label>
+                    <textarea name="input" rows="5"></textarea>
+                    <label class="check"><input name="consent" type="checkbox"> I agree that my resume text may be sent to Gemini when requesting resume analysis.</label>
+                    <button class="btn">Ask AI</button>
+                </form>
+                <pre id="aiResult"></pre>
+                <button class="btn outline" id="loadHistory">View AI history</button>
+                <div id="history"></div>
+            </section>
+        <p id="message" role="status" aria-live="polite"></p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/ai.js"></script>
+</body>
+</html>

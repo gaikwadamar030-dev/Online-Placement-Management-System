@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn">☰</button>
+            <span>Profile</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content">
+            <h1>My profile</h1>
+            <section class="panel">
+                <form id="profileForm">
+                    <label>Full name / Company name</label><input name="name" required>
+                    <label>Phone</label><input name="phone">
+                    <label>College / Website</label><input name="college">
+                    <label>Branch / Department</label><input name="branch">
+                    <label>Skills / Expertise</label><input name="skills">
+                    <div id="academicFields">
+                        <label>CGPA</label><input name="cgpa" type="number" min="0" max="10" step="0.01">
+                        <label>Graduation year</label><input name="graduationYear" type="number" min="2000" max="2100">
+                    </div>
+                    <button class="btn">Save profile</button>
+                </form>
+            </section>
+        <p id="message" role="status" aria-live="polite"></p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

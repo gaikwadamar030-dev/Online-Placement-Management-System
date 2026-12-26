@@ -1,0 +1,38 @@
+/* The form and the printable resume use separate styles. */
+.builder-layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.12fr); gap:22px; align-items:start; }
+.builder .panel { margin:0; padding:22px; min-width:0; }
+.builder h2 { margin-bottom:5px; }
+.builder .help { font-size:13px; line-height:1.55; margin:7px 0; }
+.builder fieldset { margin:18px 0; padding:15px; min-width:0; }
+.builder legend { font-weight:bold; padding:0 6px; color:#245ca6; }
+.builder textarea { resize:vertical; }
+.field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.ai-actions { border-top:1px solid #dde6f0; padding-top:18px; }
+#aiStatus { font-size:14px; }
+#suggestions { background:#f0f5ff; border:1px solid #cfdef6; border-radius:8px; padding:14px; margin-top:12px; }
+#suggestionList h4 { margin:15px 0 5px; }
+#suggestionList p { white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; }
+.preview-column { min-width:0; }
+.preview-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin:0 0 12px; }
+#resumePaper { background:#fff; border:1px solid #d9e1ed; box-shadow:0 5px 20px #18304c0d; min-height:640px; padding:32px; color:#17212c; font-family:Arial,sans-serif; line-height:1.45; overflow-wrap:anywhere; }
+#resumePaper h1 { font-size:26px; margin:0 0 3px; line-height:1.18; color:#122d46; }
+#resumePaper .resume-role { font-size:14px; font-weight:bold; }
+#resumePaper .resume-contact { font-size:12px; margin:8px 0; }
+#resumePaper h2 { font-size:13px; text-transform:uppercase; letter-spacing:1px; padding-bottom:4px; border-bottom:1px solid #5c7791; margin:20px 0 7px; color:#122d46; }
+#resumePaper p { color:inherit; font-size:13px; margin:3px 0; line-height:1.45; white-space:pre-wrap; }
+#resumePaper ul { padding-left:18px; margin:5px 0; font-size:13px; }
+#resumePaper li { margin:3px 0; }
+#resumePaper .education-title { font-weight:bold; }
+@media(max-width:1100px) { .builder-layout { grid-template-columns:1fr; } }
+@media(max-width:520px) { .field-grid { grid-template-columns:1fr; } #resumePaper { padding:20px; min-height:500px; } .builder .panel { padding:15px; } }
+@page { size:A4; margin:15mm; }
+@media print {
+    body, .workspace, .builder, .builder-layout, .preview-column { background:white; margin:0; padding:0; display:block; width:100%; max-width:none; min-height:0; }
+    #sidebar, .topbar, .builder-heading, .editor, .preview-toolbar, .preview-note, .preview-column > a, #message { display:none !important; }
+    #resumePaper { padding:0; border:none; box-shadow:none; min-height:0; width:100%; color:#111; }
+    #resumePaper h1 { font-size:22pt; }
+    #resumePaper h2 { font-size:11pt; break-after:avoid; }
+    #resumePaper p, #resumePaper li { font-size:10.5pt; orphans:3; widows:3; }
+    #resumePaper li { break-inside:avoid; }
+    #resumePaper .resume-contact { font-size:10pt; }
+}

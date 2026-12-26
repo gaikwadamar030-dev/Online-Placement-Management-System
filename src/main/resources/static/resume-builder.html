@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Resume Builder | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/resume-builder.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn" aria-label="Toggle menu">☰</button>
+            <span>Career Tools</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content builder">
+            <header class="builder-heading">
+                <h1>AI Resume Builder</h1>
+                <p>Build a clean, text-based resume from your student profile. Edit it, improve the wording with AI and save it as a PDF.</p>
+            </header>
+            <div id="builderLayout" class="builder-layout" hidden>
+                <section class="panel editor">
+                    <h2>Your resume details</h2>
+                    <p class="help">Profile details are prefilled. Edits here do not change your student profile.</p>
+                    <form id="resumeForm">
+                        <fieldset>
+                            <legend>Personal details</legend>
+                            <label for="fullName">Full name *</label>
+                            <input id="fullName" name="fullName" maxlength="100" required>
+                            <label for="target">Target job role</label>
+                            <input id="target" name="target" maxlength="100" placeholder="Java Backend Developer">
+                            <div class="field-grid">
+                                <div><label for="email">Email</label><input id="email" name="email" type="email" maxlength="150"></div>
+                                <div><label for="phone">Phone</label><input id="phone" name="phone" maxlength="30" type="tel"></div>
+                            </div>
+                            <label for="city">City</label>
+                            <input id="city" name="city" maxlength="100" placeholder="Pune, Maharashtra">
+                            <label for="github">GitHub profile</label>
+                            <input id="github" name="github" maxlength="180" placeholder="github.com/your-name">
+                            <label for="linkedin">LinkedIn profile</label>
+                            <input id="linkedin" name="linkedin" maxlength="180" placeholder="linkedin.com/in/your-name">
+                        </fieldset>
+                        <fieldset>
+                            <legend>Education</legend>
+                            <label for="degree">Degree and branch</label>
+                            <input id="degree" name="degree" maxlength="150" placeholder="B.Tech Computer Science">
+                            <label for="college">College</label>
+                            <input id="college" name="college" maxlength="150">
+                            <div class="field-grid">
+                                <div><label for="cgpa">CGPA</label><input id="cgpa" name="cgpa" maxlength="20" placeholder="6.85 / 10"></div>
+                                <div><label for="year">Graduation year</label><input id="year" name="year" maxlength="10"></div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Professional information</legend>
+                            <label for="summary">Career summary</label>
+                            <textarea id="summary" name="summary" rows="4" maxlength="600" placeholder="Briefly describe your career goal and skills."></textarea>
+                            <label for="skills">Technical skills</label>
+                            <textarea id="skills" name="skills" rows="3" maxlength="500" placeholder="Java, Spring Boot, PostgreSQL"></textarea>
+                            <label for="projects">Projects</label>
+                            <textarea id="projects" name="projects" rows="6" maxlength="1800" placeholder="Project name — technologies and your contributions. One entry per line."></textarea>
+                            <label for="experience">Internship / Experience</label>
+                            <textarea id="experience" name="experience" rows="5" maxlength="1800" placeholder="Company, role, duration and actual tasks. One entry per line."></textarea>
+                            <label for="certificates">Certifications / Achievements</label>
+                            <textarea id="certificates" name="certificates" rows="3" maxlength="600" placeholder="Certificate name — issuer. One entry per line."></textarea>
+                        </fieldset>
+                    </form>
+                    <div class="ai-actions">
+                        <h2>Improve with Gemini</h2>
+                        <p class="help">Only your target role, degree, skills, summary, projects and experience are sent for rewriting. Remove private information from these fields first. Contact fields are not sent. AI results may be saved in your existing AI history.</p>
+                        <label class="check"><input type="checkbox" id="aiConsent"> I agree to send these professional details to Gemini.</label>
+                        <button class="btn" id="improve" disabled type="button">Generate AI suggestions</button>
+                        <p id="aiStatus" role="status" aria-live="polite"></p>
+                        <section id="suggestions" hidden>
+                            <h3>Review suggested changes</h3>
+                            <p class="help">Check every claim for accuracy before applying. AI can make mistakes.</p>
+                            <div id="suggestionList"></div>
+                            <button class="btn" id="applySuggestion" type="button">Apply suggestions</button>
+                            <button class="btn outline" id="discardSuggestion" type="button">Discard</button>
+                        </section>
+                    </div>
+                </section>
+                <section class="preview-column">
+                    <div class="preview-toolbar">
+                        <div><h2>Live preview</h2><p class="help">Simple single-column resume</p></div>
+                        <button class="btn" id="printResume" type="button">Print / Save as PDF</button>
+                    </div>
+                    <article id="resumePaper" aria-label="Resume preview"></article>
+                    <p class="help preview-note">Use Save as PDF in the browser print dialog. Turn off browser headers and footers. Longer resumes may span multiple pages. Your draft is not automatically saved or uploaded.</p>
+                    <a href="resume.html">Upload your finished resume →</a>
+                </section>
+            </div>
+            <p id="message" role="status" aria-live="polite">Loading your student profile...</p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/resume-builder-model.js"></script>
+    <script src="js/resume-builder.js"></script>
+</body>
+</html>

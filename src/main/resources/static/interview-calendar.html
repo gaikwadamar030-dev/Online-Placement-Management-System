@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interview Calendar | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/career-tools.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn" aria-label="Toggle menu">☰</button>
+            <span>Interview Calendar</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content career-suite">
+            <div id="featureContent" hidden>
+                <h1>Interview calendar</h1>
+                <p class="hint">View active interview details from applications marked Interview or Shortlisted. Dates are displayed in this browser's local time zone.</p>
+                <section id="schedulePanel" class="panel" hidden>
+                    <h2>Schedule or reschedule an interview</h2>
+                    <p class="hint">Choose an application under review, shortlisted or already interviewing. Saving sets its status to Interview and sends the existing in-app notification to the student. No email or meeting link is generated automatically.</p>
+                    <form id="scheduleForm">
+                        <label for="scheduleApplication">Application</label>
+                        <select id="scheduleApplication" required></select>
+                        <label for="interviewDate">Date and time</label>
+                        <input id="interviewDate" type="datetime-local" required>
+                        <label for="interviewDetails">Venue / meeting link / instructions</label>
+                        <input id="interviewDetails" maxlength="210" placeholder="Campus room or meeting URL">
+                        <button id="scheduleSave" class="btn">Save interview</button>
+                    </form>
+                </section>
+                <section class="panel">
+                    <div class="spread"><button class="btn outline" id="previousMonth">Previous</button><h2 id="calendarMonth"></h2><button class="btn outline" id="nextMonth">Next</button></div>
+                    <div id="calendarGrid" class="calendar-grid"></div>
+                    <p class="hint">Numbers on calendar days indicate scheduled interviews.</p>
+                </section>
+                <section class="panel"><h2>Interviews in selected month</h2><div id="monthInterviews"></div></section>
+                <section class="panel"><h2>All active interview details</h2><div id="allInterviews"></div></section>
+            </div>
+            <p id="message" role="status" aria-live="polite">Loading your account...</p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/readiness-model.js"></script>
+    <script src="js/career-tools-model.js"></script>
+    <script src="js/interview-calendar.js"></script>
+</body>
+</html>

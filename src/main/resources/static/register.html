@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="public-page">
+        <section class="auth-card">
+            <a class="brand" href="index.html">🎓 Placement Portal</a>
+            <h1>Create account</h1>
+            <form id="registerForm">
+                <label for="role">Register as</label>
+                <select id="role" name="role">
+                    <option value="STUDENT">Student</option>
+                    <option value="COMPANY">Company</option>
+                </select>
+                <label for="name">Full name / Company name</label>
+                <input id="name" name="name" required maxlength="150">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required>
+                <label for="password">Password (minimum 8 characters)</label>
+                <input id="password" name="password" type="password" required minlength="8" maxlength="72">
+                <label for="confirm">Confirm password</label>
+                <input id="confirm" name="confirm" type="password" required minlength="8">
+                <button class="btn full">Register</button>
+            </form>
+            <p>Already registered? <a href="login.html">Login</a></p>
+        </section>
+        <p id="message" role="status" aria-live="polite"></p>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Advanced Analytics | Placement Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/career-tools.css">
+</head>
+<body>
+    <aside id="sidebar"></aside>
+    <main class="workspace">
+        <header class="topbar">
+            <button id="menuButton" class="menu-btn" aria-label="Toggle menu">☰</button>
+            <span>Advanced Analytics</span>
+            <strong id="userName"></strong>
+        </header>
+        <div class="content career-suite">
+            <div id="featureContent" hidden>
+                <h1>Placement analytics</h1>
+                <p class="hint">Live statistics from registered students, companies, jobs and applications. A placed student is a distinct student with at least one application currently marked Selected, not a verified offer acceptance.</p>
+                <section class="panel">
+                    <div class="filters"><div><label for="branchFilter">Department</label><select id="branchFilter"><option value="">All departments</option></select></div><div><label for="yearFilter">Graduation year</label><select id="yearFilter"><option value="">All years</option></select></div></div>
+                    <button class="btn" id="exportAnalytics">Export analytics CSV</button>
+                    <button class="btn outline" id="printAnalytics">Print report</button>
+                </section>
+                <p id="reportScope" class="hint"></p>
+                <div id="analyticsCards" class="cards"></div>
+                <div class="two-columns">
+                    <section class="panel"><h2>Application stages</h2><div id="statusChart"></div></section>
+                    <section class="panel"><h2>Department placement rate</h2><div id="departmentChart"></div></section>
+                </div>
+                <section class="panel"><h2>Department details</h2><div id="departmentTable"></div></section>
+                <p class="hint">Company and job counts are global regardless of cohort filter. Graduation year is the student's profile field, not the historical placement year. Salary reports are excluded because the current job salary field is free text.</p>
+            </div>
+            <p id="message" role="status" aria-live="polite">Loading your account...</p>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/readiness-model.js"></script>
+    <script src="js/career-tools-model.js"></script>
+    <script src="js/admin-analytics.js"></script>
+</body>
+</html>
