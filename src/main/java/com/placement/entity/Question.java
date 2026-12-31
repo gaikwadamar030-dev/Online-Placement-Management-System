@@ -14,5 +14,6 @@ public class Question {
     public Long quizId;
     public String prompt;
     public String optionA, optionB, optionC, optionD;
+    @JsonIgnore @Column(length = 1000) public String explanation;
     @JsonIgnore public int correct;
 }
