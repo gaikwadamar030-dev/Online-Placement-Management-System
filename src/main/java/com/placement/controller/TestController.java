@@ -28,6 +28,11 @@ public class TestController {
         return service.exam(jwt, id);
     }
 
+    @GetMapping("/tests/attempts/{id}/review")
+    Attempt review(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
+        return service.review(jwt, id);
+    }
+
     @PostMapping("/tests/attempts/{id}/submit")
     Attempt submit(
             @AuthenticationPrincipal Jwt jwt,

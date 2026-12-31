@@ -102,6 +102,7 @@ class SeedData {
                             {"Speed 60 km/h for 2 h?", "120 km", "60 km", "30 km", "90 km"}
                         });
             }
+            PracticeQuestionBank.expand(quizzes, questions);
             if (demo && jobs.count() == 0) {
                 String[] names = {
                     "BluePeak",
