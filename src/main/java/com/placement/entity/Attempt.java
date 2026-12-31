@@ -1,6 +1,8 @@
 package com.placement.entity;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.util.*;
 
 import java.time.Instant;
 
@@ -14,5 +16,8 @@ public class Attempt {
     public Long studentId, quizId;
     public Instant startedAt = Instant.now(), deadline, completedAt;
     public int score, total;
+    @JsonIgnore @Column(columnDefinition = "TEXT") public String questionIds;
+    @JsonIgnore @Column(columnDefinition = "TEXT") public String reviewJson;
+    @Transient public List<Map<String, Object>> review;
     @Version public Long version;
 }
